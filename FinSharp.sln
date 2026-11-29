@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
 VisualStudioVersion = 15.0.28307.421
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Finsharp", "Finsharp\Finsharp.csproj", "{CAE1E68E-A9A0-46D1-96D6-AC7516F9B621}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FinSharp", "FinSharp\FinSharp.csproj", "{CAE1E68E-A9A0-46D1-96D6-AC7516F9B621}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FinSharp.PragueStockExchange", "FinSharp.PragueStockExchange", "{47349218-DFC0-439D-A4CC-EDA5141F01F5}"
 EndProject

@@ -1,13 +1,28 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Runtime.Serialization;
 
 namespace FinSharp.Api
 {
     /// <summary>
-    /// Tagging interface for exceptions thrown from InvestmentApi
+    /// Base class of exceptions thrown from an InvestmentApi
     /// </summary>
-    public interface IInvestmentApiException 
+    [Serializable]
+    public class InvestmentApiException : Exception
     {
+        public InvestmentApiException()
+        {
+        }
+
+        public InvestmentApiException(string message) : base(message)
+        {
+        }
+
+        public InvestmentApiException(string message, Exception innerException) : base(message, innerException)
+        {
+        }
+
+        protected InvestmentApiException(SerializationInfo info, StreamingContext context) : base(info, context)
+        {
+        }
     }
 }

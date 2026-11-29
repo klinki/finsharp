@@ -62,5 +62,14 @@ namespace FinSharp.AlphaVantage
         {
             throw new NotImplementedException();
         }
+        public Task<IEnumerable<InvestmentRecord>> GetInvestmentRecordsAsync(DateTime date)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<IEnumerable<InvestmentRecord>> GetInvestmentRecordsAsync(Investment investment, DateTime date)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
