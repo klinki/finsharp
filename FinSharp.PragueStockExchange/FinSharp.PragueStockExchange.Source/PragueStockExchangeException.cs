@@ -19,9 +19,11 @@ namespace FinSharp.PragueStockExchange
         {
         }
 
+#if !NET8_0_OR_GREATER
         protected DataNotFoundException(SerializationInfo info, StreamingContext context) : base(info, context)
         {
         }
+#endif
     }
 
     [Serializable]
@@ -39,8 +41,10 @@ namespace FinSharp.PragueStockExchange
         {
         }
 
+#if !NET8_0_OR_GREATER
         protected PragueStockExchangeException(SerializationInfo info, StreamingContext context) : base(info, context)
         {
         }
+#endif
     }
 }

@@ -4,8 +4,6 @@ using System.Text;
 using System.Threading.Tasks;
 using FinSharp.Api;
 using FinSharp.Api.Entities;
-using Flurl;
-using Flurl.Http;
 
 namespace FinSharp.AlphaVantage
 {

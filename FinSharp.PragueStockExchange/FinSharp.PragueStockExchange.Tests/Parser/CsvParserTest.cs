@@ -15,7 +15,6 @@ namespace PragueStockExchangeApiTest
     public class CsvParserTest
     {
         [TestMethod]
-        [DeploymentItem("Data/valid-input.csv")]
         public void TestValidParsing()
         {
             // test with invariant culture
@@ -143,23 +142,21 @@ namespace PragueStockExchangeApiTest
         }
 
         [TestMethod]
-        [ExpectedException(typeof(DirectoryNotFoundException))]
         public void TestParsingMissingDirectory()
         {
             string filePath = "/this/is/some/wrong/path";
 
             PragueStockExchangeCsvParser parser = new PragueStockExchangeCsvParser();
-            var result = parser.GetDataFromFile(filePath);
+            Assert.ThrowsExactly<DirectoryNotFoundException>(() => parser.GetDataFromFile(filePath));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(FileNotFoundException))]
         public void TestParsingMissingFile()
         {
             string filePath = Path.Combine(Path.GetTempPath(), "blablablafile.csv");
 
             PragueStockExchangeCsvParser parser = new PragueStockExchangeCsvParser();
-            var result = parser.GetDataFromFile(filePath);
+            Assert.ThrowsExactly<FileNotFoundException>(() => parser.GetDataFromFile(filePath));
         }
     }
 }

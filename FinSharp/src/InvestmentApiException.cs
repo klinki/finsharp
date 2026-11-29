@@ -21,8 +21,10 @@ namespace FinSharp.Api
         {
         }
 
+#if !NET8_0_OR_GREATER
         protected InvestmentApiException(SerializationInfo info, StreamingContext context) : base(info, context)
         {
         }
+#endif
     }
 }

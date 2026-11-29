@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
     <PackageId>FinSharp.PragueStockExchange</PackageId>
     <Version>0.0.3-alpha</Version>
     <Authors>David Klingenberg</Authors>
@@ -11,7 +11,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="TinyCsvParser" Version="2.1.1" />
+    <PackageReference Include="Flurl.Http" Version="2.4.1" />
+    <PackageReference Include="TinyCsvParser" Version="2.7.2" />
   </ItemGroup>
 
   <ItemGroup>
