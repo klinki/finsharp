@@ -1,0 +1,13 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- One version for all packages; the Prague package depends on the same FinSharp version -->
+    <Version>0.0.4-alpha.2</Version>
+    <Authors>David Klingenberg</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <LangVersion>latest</LangVersion>
+    <LibraryTargetFrameworks>netstandard2.0;net10.0;net11.0</LibraryTargetFrameworks>
+    <TestTargetFrameworks>net10.0;net11.0</TestTargetFrameworks>
+  </PropertyGroup>
+
+</Project>

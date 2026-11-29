@@ -1,21 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
     <PackageId>FinSharp.PragueStockExchange</PackageId>
-    <Version>0.0.2-alpha</Version>
-    <Authors>David Klingenberg</Authors>
     <Company />
     <Product>FinSharp.PragueStockExchange</Product>
-    <PackageLicenseUrl>https://opensource.org/licenses/MIT</PackageLicenseUrl>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="TinyCsvParser" Version="2.1.1" />
+    <PackageReference Include="TinyCsvParser" Version="2.7.2" />
+  </ItemGroup>
+
+  <!-- Windows-1250 for the exchange's CSV files; built into .NET, a package on .NET Standard -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Finsharp\Finsharp.csproj" />
+    <ProjectReference Include="..\..\FinSharp\FinSharp.csproj" />
   </ItemGroup>
 
 </Project>

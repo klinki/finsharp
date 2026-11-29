@@ -2,13 +2,11 @@
 
   <PropertyGroup>
     <OutputType>Library</OutputType>
-    <TargetFramework>netcoreapp2.2</TargetFramework>
-    <ApplicationIcon />
-    <StartupObject />
+    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Finsharp\Finsharp.csproj" />
+    <ProjectReference Include="..\..\FinSharp\FinSharp.csproj" />
   </ItemGroup>
 
 </Project>

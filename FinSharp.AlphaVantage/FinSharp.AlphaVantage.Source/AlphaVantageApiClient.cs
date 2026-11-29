@@ -4,8 +4,6 @@ using System.Text;
 using System.Threading.Tasks;
 using FinSharp.Api;
 using FinSharp.Api.Entities;
-using Flurl;
-using Flurl.Http;
 
 namespace FinSharp.AlphaVantage
 {
@@ -59,6 +57,15 @@ namespace FinSharp.AlphaVantage
         }
 
         public Task<IEnumerable<InvestmentRecord>> GetInvestmentRecordsAsync(Investment investment)
+        {
+            throw new NotImplementedException();
+        }
+        public Task<IEnumerable<InvestmentRecord>> GetInvestmentRecordsAsync(DateTime date)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<IEnumerable<InvestmentRecord>> GetInvestmentRecordsAsync(Investment investment, DateTime date)
         {
             throw new NotImplementedException();
         }

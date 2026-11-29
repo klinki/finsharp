@@ -5,7 +5,7 @@ using System.Runtime.Serialization;
 namespace FinSharp.PragueStockExchange
 {
     [Serializable]
-    class DataNotFoundException : PragueStockExchangeException
+    public class DataNotFoundException : PragueStockExchangeException
     {
         public DataNotFoundException()
         {
@@ -19,13 +19,15 @@ namespace FinSharp.PragueStockExchange
         {
         }
 
+#if !NET8_0_OR_GREATER
         protected DataNotFoundException(SerializationInfo info, StreamingContext context) : base(info, context)
         {
         }
+#endif
     }
 
     [Serializable]
-    class PragueStockExchangeException : InvestmentApiException
+    public class PragueStockExchangeException : InvestmentApiException
     {
         public PragueStockExchangeException()
         {
@@ -39,8 +41,10 @@ namespace FinSharp.PragueStockExchange
         {
         }
 
+#if !NET8_0_OR_GREATER
         protected PragueStockExchangeException(SerializationInfo info, StreamingContext context) : base(info, context)
         {
         }
+#endif
     }
 }

@@ -1,11 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Finsharp\Finsharp.csproj" />
+    <ProjectReference Include="..\..\FinSharp\FinSharp.csproj" />
   </ItemGroup>
 
 </Project>

@@ -3,8 +3,6 @@ using FinSharp.Api.Entities;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Flurl;
-using Flurl.Http;
 
 namespace FinSharp.IEXCloud
 {
@@ -59,6 +57,15 @@ namespace FinSharp.IEXCloud
         }
 
         public Task<IEnumerable<InvestmentRecord>> GetInvestmentRecordsAsync(Investment investment, DateTime from, DateTime to)
+        {
+            throw new NotImplementedException();
+        }
+        public Task<IEnumerable<InvestmentRecord>> GetInvestmentRecordsAsync(DateTime date)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<IEnumerable<InvestmentRecord>> GetInvestmentRecordsAsync(Investment investment, DateTime date)
         {
             throw new NotImplementedException();
         }
