@@ -4,8 +4,6 @@
     <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
     <AssemblyName>FinSharpApi</AssemblyName>
     <PackageId>FinSharp</PackageId>
-    <Version>0.0.2-alpha</Version>
-    <Authors>David Klingenberg</Authors>
   </PropertyGroup>
 
 </Project>
