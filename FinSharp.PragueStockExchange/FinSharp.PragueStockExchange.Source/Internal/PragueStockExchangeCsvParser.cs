@@ -8,6 +8,11 @@ namespace FinSharp.PragueStockExchange.Internal
 {
     internal class PragueStockExchangeCsvParser
     {
+        /// <summary>
+        /// The exchange writes its CSV files in Windows-1250 (Central European), without a byte order mark.
+        /// </summary>
+        internal static readonly Encoding FileEncoding = CodePagesEncodingProvider.Instance.GetEncoding(1250);
+
 		public PragueStockExchangeCsvParser()
         {
 
@@ -15,14 +20,14 @@ namespace FinSharp.PragueStockExchange.Internal
 
         public IEnumerable<PragueStockExchangeCsvRow> GetDataFromFile(string filePath)
         {
-            return CreateParser().ReadFromFile(filePath, Encoding.ASCII)
+            return CreateParser().ReadFromFile(filePath, FileEncoding)
                 .Select(row => row.Result)
                 .ToList();
         }
 
         public List<PragueStockExchangeCsvRow> GetDataFromStream(Stream stream)
         {
-            return CreateParser().ReadFromStream(stream, Encoding.ASCII)
+            return CreateParser().ReadFromStream(stream, FileEncoding)
                 .Select(row => row.Result)
                 .ToList();
         }

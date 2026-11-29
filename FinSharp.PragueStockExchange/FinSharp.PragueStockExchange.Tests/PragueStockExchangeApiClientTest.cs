@@ -126,6 +126,19 @@ namespace PragueStockExchangeApiTest
             Assert.IsTrue(results.All(rows => rows.Count() == 1));
         }
 
+        [TestMethod]
+        public async Task GetData_CzechNames_DecodesWindows1250()
+        {
+            const string line = "\"CZ0008019106\",\"KOMERČNÍ BANKA    \",\"BAAKOMB\",\"2025/01/02\",853.00         ,.53      ,848.50         ,780.00         ,880.00         ,105822       ,90268560.00        ,\"2025/01/02\",\"T\",\"2\",\"O\",847.00         ,855.00         ,850.00         ,1";
+            var handler = new FakeHandler { [TopLevelUrl] = Zip("AK250102.csv", line) };
+
+            var rows = (await CreateClient(handler).GetData(Day)).ToList();
+
+            Assert.AreEqual("KOMERČNÍ BANKA", rows[0].Name);
+        }
+
+        private static readonly Encoding Windows1250 = CodePagesEncodingProvider.Instance.GetEncoding(1250);
+
         private static PragueStockExchangeApiClient CreateClient(FakeHandler handler)
         {
             return new PragueStockExchangeApiClient(new HttpClient(handler));
@@ -136,7 +149,7 @@ namespace PragueStockExchangeApiTest
             using (var stream = new MemoryStream())
             {
                 using (var zip = new ZipArchive(stream, ZipArchiveMode.Create, leaveOpen: true))
-                using (var writer = new StreamWriter(zip.CreateEntry(entryName).Open(), Encoding.ASCII))
+                using (var writer = new StreamWriter(zip.CreateEntry(entryName).Open(), Windows1250))
                 {
                     writer.Write(content);
                 }
