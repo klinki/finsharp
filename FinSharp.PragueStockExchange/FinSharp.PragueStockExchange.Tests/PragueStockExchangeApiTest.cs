@@ -11,6 +11,7 @@ namespace PragueStockExchangeApiTest
     public class PragueStockExchangeApiTest
     {
         [TestMethod]
+        [TestCategory("Integration")] // downloads from ftp.pse.cz
         public async Task TestMethod1()
         {
             PragueStockExchangeFinSharpClient client = new PragueStockExchangeFinSharpClient();
